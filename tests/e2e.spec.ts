@@ -3,8 +3,17 @@ import { expect, test, type Page } from '@playwright/test';
 const FIXED_NOW = new Date('2026-12-07T09:00:00Z');
 const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 
+// Console hygiene gate: every test fails if the page logs an error or warning or throws.
+let pageErrors: string[] = [];
+test.beforeEach(() => {
+  pageErrors = [];
+});
+test.afterEach(() => {
+  expect(pageErrors).toEqual([]);
+});
+
 async function boot(page: Page, path = '/') {
-  const errors: string[] = [];
+  const errors = pageErrors;
   page.on('console', (msg) => {
     if (msg.type() === 'error' || msg.type() === 'warning') errors.push(msg.text());
   });
@@ -85,6 +94,62 @@ test.describe('desktop 1440', () => {
     await expect(page.locator('#create-title')).toHaveCount(0);
     await page.keyboard.press('c');
     await expect(page.locator('#create-title')).toHaveValue('Half-written idea');
+  });
+
+  test('keeps the old title when an inline rename is emptied', async ({ page }) => {
+    await boot(page, '/?issue=CLN-3');
+    const title = page.locator('#detail-title');
+    await title.fill('');
+    await title.press('Enter');
+    await expect(page.getByRole('alert').filter({ hasText: 'Title is required' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.row-main', { hasText: 'CLN-3' })).toContainText('Persist list grouping per view');
+  });
+
+  test('Esc closes a dialog first and leaves the issue panel open', async ({ page }) => {
+    await boot(page, '/?issue=CLN-3');
+    await page.locator('.row-main', { hasText: 'CLN-5' }).focus();
+    await page.keyboard.press('c');
+    await expect(page.locator('#create-title')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#create-title')).toHaveCount(0);
+    await expect(page.locator('.panel')).toHaveAttribute('data-open', 'true');
+  });
+
+  test('asks for a focused issue before running an issue command', async ({ page }) => {
+    await boot(page);
+    await page.keyboard.press('s');
+    await expect(page.locator('.toast', { hasText: 'Focus an issue first (J/K)' })).toBeVisible();
+  });
+
+  test('shows the first-run empty state when the workspace has no issues', async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('seeded')) {
+        localStorage.setItem(
+          'cln.workspace',
+          JSON.stringify({ v: 1, savedAt: 0, tabId: 'x', data: { teamKey: 'CLN', nextNumber: 1, issues: {}, members: {}, labels: {} } }),
+        );
+        sessionStorage.setItem('seeded', '1');
+      }
+    });
+    await boot(page);
+    await expect(page.getByRole('heading', { name: 'No issues yet' })).toBeVisible();
+    await page.getByRole('button', { name: 'Create issue' }).click();
+    await expect(page.locator('#create-title')).toBeFocused();
+  });
+
+  test('keeps working offline and says so', async ({ page, context }) => {
+    const errors = await boot(page);
+    await context.setOffline(true);
+    await expect(page.getByRole('status').filter({ hasText: 'Offline' })).toBeVisible();
+    await page.keyboard.press('j');
+    await page.keyboard.press('p');
+    await page.keyboard.type('urgent');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.toast', { hasText: 'Priority → Urgent' })).toBeVisible();
+    await context.setOffline(false);
+    await expect(page.getByRole('status').filter({ hasText: 'Offline' })).toHaveCount(0);
+    expect(errors).toEqual([]);
   });
 
   test('recovers when saved data is corrupted', async ({ page }) => {

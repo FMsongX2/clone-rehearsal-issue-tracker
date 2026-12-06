@@ -26,8 +26,9 @@
 - **URL state:** filters, search and the open issue live in the URL, so views are shareable and survive reloads.
 - **Keyboard:** one shortcut table drives the matcher, the help sheet and the command menu. Two-step sequences (`G B`), no letter shortcuts while typing, focus returns to the row when a panel closes.
 - **Motion:** tokenised durations and easing (`src/styles/tokens.css`), panel slide, dialog and popover entrances, drag overlay, all off under `prefers-reduced-motion`.
+- **Offline:** nothing needs the network; a sidebar notice appears while offline.
 - **Responsive:** sidebar becomes a drawer below 768 px, rows drop secondary columns, board columns snap, dialogs become bottom sheets.
-- **Edge cases:** 26 handled situations mapped to their code and, for 20 of them, an automated test ([docs/edge-cases.md](docs/edge-cases.md)).
+- **Edge cases:** 27 handled situations; 26 have an automated test, the first-paint skeleton is code-only ([docs/edge-cases.md](docs/edge-cases.md)).
 
 ## Architecture
 
@@ -50,9 +51,9 @@ src/styles  tokens.css (all measurable values), app.css
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm test             # 22 Vitest unit tests: history, persistence, sync, keymap, URL parsing
+npm test             # 23 Vitest unit tests: history, persistence, sync, keymap, URL parsing
 npx playwright install chromium
-npm run test:e2e     # 10 Playwright flows at 1440 and 390, visual baselines, zero console errors
+npm run test:e2e     # 15 Playwright flows at 1440 and 390, visual baselines, zero console errors
 npm run drill        # fidelity-tool drill (needs `npx vite preview --port 4319` running)
 npm run build        # type-check and production build
 ```
@@ -90,6 +91,7 @@ Code, tests and documents in this repository were produced with Claude (Anthropi
 | 2026-12-06 23:50 | 22 unit tests, 8 Playwright flows with 1440/390 visual baselines |
 | 2026-12-06 23:53 | Measurement overlay, pixel-diff script, docs, first production deploy |
 | 2026-12-07 00:45–00:47 | Self-hosted font, fix for Esc on a missing issue link (found by a new e2e test), motion probe and easing fit, measurement drill |
+| 2026-12-07 01:0x | Offline notice, tests for the remaining edge cases (27 cases, 26 automated) |
 
 The full history is in the commit log.
 
