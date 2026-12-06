@@ -152,6 +152,50 @@ test.describe('desktop 1440', () => {
     expect(errors).toEqual([]);
   });
 
+  test('keyboard drag: Esc cancels, arrows move a card to the next column, Undo restores it', async ({ page }) => {
+    await boot(page, '/board');
+    const card = page.locator('.card-slot', { hasText: 'CLN-4' });
+    const live = page.locator('[role=status]').filter({ hasText: /Picked up|Over|Moved|Cancelled/ });
+    await card.focus();
+    await page.keyboard.press('Space');
+    await expect(page.locator('[data-dragging="true"]')).toHaveCount(1);
+    await page.waitForTimeout(100); // the keyboard sensor measures layout for one frame after pickup
+    await page.keyboard.press('ArrowRight');
+    await expect(live).toHaveText('Over Todo.');
+    await page.keyboard.press('Escape');
+    await expect(live).toHaveText('Cancelled.');
+    await expect(page.locator('.column').nth(0)).toContainText('CLN-4');
+    await expect(page.locator('.toast')).toHaveCount(0);
+    await card.focus();
+    await page.keyboard.press('Space');
+    await expect(page.locator('[data-dragging="true"]')).toHaveCount(1);
+    await page.waitForTimeout(100); // the keyboard sensor measures layout for one frame after pickup
+    await page.keyboard.press('ArrowRight');
+    await expect(live).toHaveText('Over Todo.');
+    await page.keyboard.press('Space');
+    const toast = page.locator('.toast', { hasText: 'Moved CLN-4 to Todo' });
+    await expect(toast).toBeVisible();
+    await expect(page.locator('.column').nth(1)).toContainText('CLN-4');
+    await toast.getByRole('button', { name: 'Undo' }).click();
+    await expect(page.locator('.column').nth(0)).toContainText('CLN-4');
+  });
+
+  test('a filter that empties board columns still accepts drops by keyboard', async ({ page }) => {
+    await boot(page, '/board?label=l-perf');
+    await expect(page.locator('.column').nth(1).locator('.card-slot')).toHaveCount(1); // CLN-20 in Todo
+    await expect(page.locator('.column').nth(2).locator('.card-slot')).toHaveCount(0); // In Progress empty
+    const live = page.locator('[role=status]').filter({ hasText: /Picked up|Over|Moved/ });
+    await page.locator('.card-slot', { hasText: 'CLN-20' }).focus();
+    await page.keyboard.press('Space');
+    await expect(page.locator('[data-dragging="true"]')).toHaveCount(1);
+    await page.waitForTimeout(100); // the keyboard sensor measures layout for one frame after pickup
+    await page.keyboard.press('ArrowRight');
+    await expect(live).toHaveText('Over In Progress.');
+    await page.keyboard.press('Space');
+    await expect(page.locator('.toast', { hasText: 'Moved CLN-20 to In Progress' })).toBeVisible();
+    await expect(page.locator('.column').nth(2)).toContainText('CLN-20');
+  });
+
   test('recovers when saved data is corrupted', async ({ page }) => {
     await page.addInitScript(() => {
       if (!sessionStorage.getItem('seeded')) {
