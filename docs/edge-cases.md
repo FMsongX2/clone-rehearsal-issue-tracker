@@ -22,6 +22,8 @@
 | Esc with a dialog open | The dialog closes; the panel behind stays open | e2e "Esc closes a dialog first and leaves the issue panel open" |
 | Esc in the detail panel | Panel closes and focus returns to the row | e2e "Escape closes the detail panel…" |
 | Issue command with nothing focused | Toast "Focus an issue first (J/K)" | e2e "asks for a focused issue before running an issue command" |
+| Keyboard drag cancelled with Esc | Card returns, nothing saved, no toast | e2e "keyboard drag: Esc cancels…" |
+| Drag into an empty column (filtered board) | Card lands at the top of the empty column; Undo restores it | e2e "a filter that empties board columns still accepts drops by keyboard", "…Undo restores it" |
 | Label toggle on a mixed selection | Adds to all first; removes only when all have it | `workspace.test.ts` "toggles a label on a mixed selection…" |
 | Undo history grows without bound | Capped at 100 steps | `workspace.test.ts` "keeps at most 100 undo steps" |
 | Reduced motion preference | All durations become 0 | e2e "reduced motion turns transition durations to zero" |

@@ -7,14 +7,16 @@
 //
 // Feed the samples to scripts/fit-easing.mjs to get duration and the closest cubic-bezier.
 function motionProbe(selector, { property = 'transform', durationMs = 800 } = {}) {
-  const el = document.querySelector(selector);
-  if (!el) throw new Error(`No element for ${selector}`);
+  // The element may not exist yet (dialogs mount on open), so it is looked up every frame.
+  let el = document.querySelector(selector);
   const read = () => {
+    el = el && el.isConnected ? el : document.querySelector(selector);
+    if (!el) return null;
     const raw = getComputedStyle(el)[property];
     if (property === 'transform') {
       if (raw === 'none') return 0;
       const m = new DOMMatrixReadOnly(raw);
-      return m.m41; // translateX in px
+      return m.m41 !== 0 ? m.m41 : m.m42 !== 0 ? m.m42 : m.a; // translateX, else translateY, else scale
     }
     return Number.parseFloat(raw);
   };
@@ -22,7 +24,8 @@ function motionProbe(selector, { property = 'transform', durationMs = 800 } = {}
     const samples = [];
     const start = performance.now();
     const tick = (now) => {
-      samples.push({ t: +(now - start).toFixed(2), value: read() });
+      const value = read();
+      if (value !== null) samples.push({ t: +(now - start).toFixed(2), value });
       if (now - start < durationMs) requestAnimationFrame(tick);
       else resolve(samples);
     };

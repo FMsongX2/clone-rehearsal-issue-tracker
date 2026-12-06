@@ -28,7 +28,7 @@
 - **Motion:** tokenised durations and easing (`src/styles/tokens.css`), panel slide, dialog and popover entrances, drag overlay, all off under `prefers-reduced-motion`.
 - **Offline:** nothing needs the network; a sidebar notice appears while offline.
 - **Responsive:** sidebar becomes a drawer below 768 px, rows drop secondary columns, board columns snap, dialogs become bottom sheets.
-- **Edge cases:** 27 handled situations; 26 have an automated test, the first-paint skeleton is code-only ([docs/edge-cases.md](docs/edge-cases.md)).
+- **Edge cases:** 29 handled situations; 28 have an automated test, the first-paint skeleton is code-only ([docs/edge-cases.md](docs/edge-cases.md)).
 
 ## Architecture
 
@@ -44,7 +44,7 @@ src/styles  tokens.css (all measurable values), app.css
 
 ## Fidelity tooling
 
-[docs/measurement-pipeline.md](docs/measurement-pipeline.md) describes the measure → tokenise → overlay → pixel-diff → lock loop and the frame-by-frame motion measurement used in a Finale. In this repo: `?overlay` loads a hand-taken reference screenshot over the app, `node scripts/pixeldiff.mjs a.png b.png diff.png` reports the mismatch ratio, `scripts/motion-probe.js` + `scripts/fit-easing.mjs` measure transition duration and easing, and Playwright `toHaveScreenshot` baselines guard three screens. A drill on this build (`npm run drill`) recovered the panel's 240 ms duration within 2 ms and showed a 2 px row-height change produces a 3.7 % pixel diff.
+[docs/measurement-pipeline.md](docs/measurement-pipeline.md) describes the measure → tokenise → overlay → pixel-diff → lock loop and the frame-by-frame motion measurement used in a Finale. In this repo: `?overlay` loads a hand-taken reference screenshot over the app, `node scripts/pixeldiff.mjs a.png b.png diff.png` reports the mismatch ratio, `scripts/motion-probe.js` + `scripts/fit-easing.mjs` measure transition duration and easing, and Playwright `toHaveScreenshot` baselines guard three screens. A drill on this build (`npm run drill`) recovered the panel's 240 ms duration within 2 ms and showed a 2 px row-height change produces a 3.7 % pixel diff; on a third-party dialog (Radix UI docs) the probe measured 150 ms in three runs within 0.2 ms (`docs/drill/third-party-dialog.json`).
 
 ## Run and test
 
@@ -53,7 +53,7 @@ npm install
 npm run dev          # http://localhost:5173
 npm test             # 23 Vitest unit tests: history, persistence, sync, keymap, URL parsing
 npx playwright install chromium
-npm run test:e2e     # 15 Playwright flows at 1440 and 390, visual baselines, zero console errors
+npm run test:e2e     # 17 Playwright flows at 1440 and 390, visual baselines, zero console errors
 npm run drill        # fidelity-tool drill (needs `npx vite preview --port 4319` running)
 npm run build        # type-check and production build
 ```
@@ -94,6 +94,7 @@ Code, tests and documents in this repository were produced with Claude (Anthropi
 | 2026-12-07 00:56 | Offline notice, tests for the remaining edge cases (27 cases, 26 automated) |
 
 | 2026-12-07 00:58 | CI workflow (lint, unit tests, build on every push) |
+| 2026-12-07 01:07 | Fix: keyboard drag between board columns (rotated drag overlay skewed measurement); drag e2e tests; motion probe run on a third-party product |
 
 The full history is in the commit log.
 

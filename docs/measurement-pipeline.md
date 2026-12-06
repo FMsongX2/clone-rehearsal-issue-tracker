@@ -38,4 +38,16 @@ The rehearsal uses its own token values; it is not a measured copy of Linear, wh
 | Panel easing | `cubic-bezier(0.25, 1, 0.5, 1)` | `(0.25, 0.95, 0.4, 1)`, `(0.05, 0.95, 0.5, 1)`, `(0.25, 1.05, 0.5, 1)`; RMS error 0.003–0.008 |
 | Pixel diff sensitivity | row height changed by 2 px at 1440×900 | 48,394 px differ, ratio 3.7 % (`docs/drill/row-height-diff.png`) |
 
+### Run on an unfamiliar product
+
+The same probe was then pointed at a page this project did not write: the dialog demo in the Radix UI documentation (`scripts/measure-target.mjs`, results in `docs/drill/third-party-dialog.json`, 2026-12-07). Only computed opacity values were sampled.
+
+| Run | Frames | Duration | Fitted curve | RMS error |
+|---|---|---|---|---|
+| 1 | 52 | 150.1 ms | `cubic-bezier(0.15, 0.7, 0.1, 1.05)` | 0.0043 |
+| 2 | 53 | 149.9 ms | `cubic-bezier(0.15, 1, 0.3, 1)` | 0.0045 |
+| 3 | 53 | 150.1 ms | `cubic-bezier(0.15, 0.7, 0.1, 1.05)` | 0.0043 |
+
+Duration is stable to 0.2 ms on an unknown target. The fitted control points move between two strong ease-out curves from run to run, which matches what the drill on this build showed: the probe fixes duration and curve family, and the frame method settles exact easing values.
+
 So the probe recovers durations within 2 ms and the easing curve's shape (RMS error under 0.01), though single control points can be off by up to 0.2; exact easing values come from the frame method. A 2 px spacing error already exceeds the 2 % threshold used per screen. The overlay is in `src/ui/MeasureOverlay.tsx`; Playwright baselines guard three screens (list 1440, board 1440, list 390).
