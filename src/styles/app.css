@@ -178,6 +178,15 @@ button {
   font-size: var(--text-sm);
 }
 
+.offline-note {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+  font-size: var(--text-sm);
+}
+
 .scrim {
   display: none;
 }

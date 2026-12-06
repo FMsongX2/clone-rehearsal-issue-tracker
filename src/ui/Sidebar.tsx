@@ -1,9 +1,20 @@
 import { Columns3, Keyboard, List, PanelLeftClose, RotateCcw, SquarePen } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
 import { NavLink, useSearchParams } from 'react-router';
 import { useStoreApis, useUi, useWorkspace } from '../store/context';
 import { Kbd } from './glyphs';
 
+function subscribeOnline(onChange: () => void) {
+  window.addEventListener('online', onChange);
+  window.addEventListener('offline', onChange);
+  return () => {
+    window.removeEventListener('online', onChange);
+    window.removeEventListener('offline', onChange);
+  };
+}
+
 export function Sidebar({ total }: { total: number }) {
+  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
   const { ui, workspace } = useStoreApis();
   const open = useUi((s) => s.sidebarOpen);
   const storageMode = useWorkspace((s) => s.storageMode);
@@ -52,6 +63,11 @@ export function Sidebar({ total }: { total: number }) {
           </li>
         </ul>
         <div className="sidebar-foot">
+          {!online && (
+            <p className="offline-note" role="status">
+              Offline: everything still works and is saved in this browser
+            </p>
+          )}
           {storageMode === 'memory' && (
             <p className="storage-warning" role="status">
               Not saving: storage unavailable

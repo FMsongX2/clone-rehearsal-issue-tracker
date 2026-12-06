@@ -53,6 +53,15 @@ describe('command history', () => {
     expect(store.getState().toasts.at(-1)?.text).toBe('Title is required');
   });
 
+  it('rejects a title longer than 255 characters, including on rename', () => {
+    const { store } = setup();
+    const long = 'x'.repeat(256);
+    expect(store.getState().dispatch({ type: 'issue/create', issue: newIssue('n3', long) })).toBe(false);
+    expect(store.getState().dispatch({ type: 'issue/update', ids: ['seed-1'], patch: { title: long }, at: 1 })).toBe(false);
+    expect(store.getState().ws.issues['seed-1'].title).not.toBe(long);
+    expect(store.getState().toasts.at(-1)?.text).toBe('Title must be 255 characters or fewer');
+  });
+
   it('undoes and redoes an update to the exact previous values', () => {
     const { store } = setup();
     const id = 'seed-1';
