@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router';
 import { StoresProvider } from './store/StoresProvider';
 import { createUiStore } from './store/ui';
 import { createBrowserStore } from './store/workspace';
+import '@fontsource-variable/inter';
 import './styles/tokens.css';
 import './styles/app.css';
 import { App } from './ui/App';
