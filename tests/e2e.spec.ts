@@ -68,6 +68,25 @@ test.describe('desktop 1440', () => {
     await expect(page.locator('.row-main', { hasText: 'CLN-3' })).toBeFocused();
   });
 
+  test('shows "Issue not found" for a deleted or mistyped issue link', async ({ page }) => {
+    const errors = await boot(page, '/?issue=CLN-999');
+    await expect(page.locator('.panel')).toHaveAttribute('data-open', 'true');
+    await expect(page.getByRole('heading', { name: 'Issue not found' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page).not.toHaveURL(/issue=/);
+    expect(errors).toEqual([]);
+  });
+
+  test('keeps an unsent draft when the create dialog is closed by accident', async ({ page }) => {
+    await boot(page);
+    await page.keyboard.press('c');
+    await page.locator('#create-title').fill('Half-written idea');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#create-title')).toHaveCount(0);
+    await page.keyboard.press('c');
+    await expect(page.locator('#create-title')).toHaveValue('Half-written idea');
+  });
+
   test('recovers when saved data is corrupted', async ({ page }) => {
     await page.addInitScript(() => {
       if (!sessionStorage.getItem('seeded')) {

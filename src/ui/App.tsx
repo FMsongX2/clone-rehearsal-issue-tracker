@@ -114,9 +114,11 @@ export function App() {
         (target as HTMLElement).blur();
         return;
       }
-      if (openIssue) {
+      if (openKey) {
         actions.closeIssue();
-        requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-issue-id="${openIssue.id}"]`)?.focus());
+        if (openIssue) {
+          requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-issue-id="${openIssue.id}"]`)?.focus());
+        }
         return;
       }
       if (ui.getState().selectedIds.length) {
