@@ -8,6 +8,7 @@ import { CreateIssueDialog } from './CreateIssueDialog';
 import { HelpDialog } from './HelpDialog';
 import { IssuePanel } from './IssuePanel';
 import { ListView } from './ListView';
+import { MeasureOverlay } from './MeasureOverlay';
 import { Sidebar } from './Sidebar';
 import { Toasts } from './Toasts';
 import { Toolbar } from './Toolbar';
@@ -174,6 +175,7 @@ export function App() {
       <CreateIssueDialog />
       <HelpDialog />
       <Toasts />
+      <MeasureOverlay />
     </div>
   );
 }

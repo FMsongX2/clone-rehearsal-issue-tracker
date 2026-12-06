@@ -1123,6 +1123,45 @@ button {
   font-size: var(--text-xs);
 }
 
+/* ---------- Measurement overlay (?overlay) ---------- */
+
+.measure-image {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100vw;
+  height: auto;
+  pointer-events: none;
+}
+
+.measure-panel {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-8);
+  z-index: 61;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--text-sm);
+}
+
+.measure-panel label {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-2);
+}
+
+.measure-hint {
+  color: var(--text-3);
+}
+
+.palette [cmdk-input]:focus-visible {
+  box-shadow: none;
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes fade-in {
