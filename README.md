@@ -27,7 +27,7 @@
 - **Keyboard:** one shortcut table drives the matcher, the help sheet and the command menu. Two-step sequences (`G B`), no letter shortcuts while typing, focus returns to the row when a panel closes.
 - **Motion:** tokenised durations and easing (`src/styles/tokens.css`), panel slide, dialog and popover entrances, drag overlay, all off under `prefers-reduced-motion`.
 - **Responsive:** sidebar becomes a drawer below 768 px, rows drop secondary columns, board columns snap, dialogs become bottom sheets.
-- **Edge cases:** 26 handled situations, each mapped to a test in [docs/edge-cases.md](docs/edge-cases.md).
+- **Edge cases:** 26 handled situations mapped to their code and, for 21 of them, an automated test ([docs/edge-cases.md](docs/edge-cases.md)).
 
 ## Architecture
 
@@ -43,7 +43,7 @@ src/styles  tokens.css (all measurable values), app.css
 
 ## Fidelity tooling
 
-[docs/measurement-pipeline.md](docs/measurement-pipeline.md) describes the measure → tokenise → overlay → pixel-diff → lock loop and the frame-by-frame motion measurement used in a Finale. In this repo: `?overlay` loads a hand-taken reference screenshot over the app, `node scripts/pixeldiff.mjs a.png b.png diff.png` reports the mismatch ratio, and Playwright `toHaveScreenshot` baselines guard three screens.
+[docs/measurement-pipeline.md](docs/measurement-pipeline.md) describes the measure → tokenise → overlay → pixel-diff → lock loop and the frame-by-frame motion measurement used in a Finale. In this repo: `?overlay` loads a hand-taken reference screenshot over the app, `node scripts/pixeldiff.mjs a.png b.png diff.png` reports the mismatch ratio, `scripts/motion-probe.js` + `scripts/fit-easing.mjs` measure transition duration and easing, and Playwright `toHaveScreenshot` baselines guard three screens. A drill on this build (`npm run drill`) recovered the panel's 240 ms duration within 2 ms and showed a 2 px row-height change produces a 3.7 % pixel diff.
 
 ## Run and test
 
@@ -52,11 +52,12 @@ npm install
 npm run dev          # http://localhost:5173
 npm test             # 22 Vitest unit tests: history, persistence, sync, keymap, URL parsing
 npx playwright install chromium
-npm run test:e2e     # 8 Playwright flows at 1440 and 390, visual baselines, zero console errors
+npm run test:e2e     # 10 Playwright flows at 1440 and 390, visual baselines, zero console errors
+npm run drill        # fidelity-tool drill (needs `npx vite preview --port 4319` running)
 npm run build        # type-check and production build
 ```
 
-Requires Node 22 or later.
+Requires Node 22 or later. Visual baselines were recorded on macOS; on other systems run `npx playwright test --update-snapshots` once.
 
 ## Open-source acknowledgements
 
@@ -64,6 +65,7 @@ Requires Node 22 or later.
 |---|---|---|
 | React, React DOM | MIT | UI |
 | Vite, TypeScript | MIT, Apache-2.0 | build and types |
+| Inter (@fontsource-variable/inter) | OFL-1.1 | self-hosted interface font |
 | react-router | MIT | routes and URL state |
 | zustand | MIT | store container (state logic is our own) |
 | immer | MIT | immutable updates and patches for undo |
@@ -84,10 +86,10 @@ Code, tests and documents in this repository were produced with Claude (Anthropi
 
 | Time (KST) | Step |
 |---|---|
-| 2026-12-06 23:38 | Scaffold (Vite, React, TypeScript), dependencies chosen from the open-source review |
 | 2026-12-06 23:48 | Data model, command history, persistence, keymap, list, board, panel, palette, dialogs |
 | 2026-12-06 23:50 | 22 unit tests, 8 Playwright flows with 1440/390 visual baselines |
-| 2026-12-06 23:55 | Measurement overlay, pixel-diff script, docs, first production deploy |
+| 2026-12-06 23:53 | Measurement overlay, pixel-diff script, docs, first production deploy |
+| 2026-12-07 00:4x | Self-hosted font, fix for Esc on a missing issue link (found by a new e2e test), motion probe and easing fit, measurement drill |
 
 The full history is in the commit log.
 

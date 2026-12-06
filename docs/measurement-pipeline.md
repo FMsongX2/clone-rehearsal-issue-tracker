@@ -26,6 +26,16 @@ Target for each key screen: mismatch ratio under 2 % at both viewports, with the
 | Apply | Motion tokens in `tokens.css`; components only reference tokens | consistent motion |
 | Fallback | `prefers-reduced-motion: reduce` sets every duration to 0 | tested in e2e |
 
-## 3. What this rehearsal shows
+For motion there is also an in-page probe: `scripts/motion-probe.js` can be pasted into DevTools on any page to sample an element's computed transform or opacity every frame, and `scripts/fit-easing.mjs` turns the samples into a duration and the closest `cubic-bezier`. It reads computed styles only.
 
-The rehearsal uses its own token values (it is not a measured copy). The tools above are in place and exercised: the overlay is in `src/ui/MeasureOverlay.tsx`, `scripts/pixeldiff.mjs` runs on the committed screenshots, and three visual baselines (list 1440, board 1440, list 390) guard regressions.
+## 3. Drill on this build (`npm run drill`)
+
+The rehearsal uses its own token values; it is not a measured copy of Linear, whose app needs an account. To know the tools work before the Finale, they were run against this build, where the right answers are known (`scripts/measure-drill.mjs`, results in `docs/drill/results.json`, measured 2026-12-07):
+
+| Check | Known value | Measured |
+|---|---|---|
+| Panel open duration (3 runs, 43–45 frames each) | `--dur-panel` 240 ms | 239, 242, 239 ms |
+| Panel easing | `cubic-bezier(0.25, 1, 0.5, 1)` | `(0.25, 0.95, 0.4, 1)`, `(0.05, 0.95, 0.5, 1)`, `(0.25, 1.05, 0.5, 1)`; RMS error 0.003–0.008 |
+| Pixel diff sensitivity | row height changed by 2 px at 1440×900 | 48,394 px differ, ratio 3.7 % (`docs/drill/row-height-diff.png`) |
+
+So the probe recovers durations within 2 ms and easing within one grid step, and a 2 px spacing error already exceeds the 2 % threshold used per screen. The overlay is in `src/ui/MeasureOverlay.tsx`; Playwright baselines guard three screens (list 1440, board 1440, list 390).
