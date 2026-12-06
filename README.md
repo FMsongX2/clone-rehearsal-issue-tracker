@@ -58,7 +58,7 @@ npm run drill        # fidelity-tool drill (needs `npx vite preview --port 4319`
 npm run build        # type-check and production build
 ```
 
-Requires Node 22 or later. Visual baselines were recorded on macOS; on other systems run `npx playwright test --update-snapshots` once.
+CI runs lint, unit tests and the production build on every push (`.github/workflows/ci.yml`). Requires Node 22 or later. Visual baselines were recorded on macOS; on other systems run `npx playwright test --update-snapshots` once.
 
 ## Open-source acknowledgements
 
@@ -91,7 +91,9 @@ Code, tests and documents in this repository were produced with Claude (Anthropi
 | 2026-12-06 23:50 | 22 unit tests, 8 Playwright flows with 1440/390 visual baselines |
 | 2026-12-06 23:53 | Measurement overlay, pixel-diff script, docs, first production deploy |
 | 2026-12-07 00:45–00:47 | Self-hosted font, fix for Esc on a missing issue link (found by a new e2e test), motion probe and easing fit, measurement drill |
-| 2026-12-07 01:0x | Offline notice, tests for the remaining edge cases (27 cases, 26 automated) |
+| 2026-12-07 00:56 | Offline notice, tests for the remaining edge cases (27 cases, 26 automated) |
+
+| 2026-12-07 00:58 | CI workflow (lint, unit tests, build on every push) |
 
 The full history is in the commit log.
 
