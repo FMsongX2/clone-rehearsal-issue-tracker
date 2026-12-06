@@ -92,7 +92,6 @@ Code, tests and documents in this repository were produced with Claude (Anthropi
 | 2026-12-06 23:53 | Measurement overlay, pixel-diff script, docs, first production deploy |
 | 2026-12-07 00:45–00:47 | Self-hosted font, fix for Esc on a missing issue link (found by a new e2e test), motion probe and easing fit, measurement drill |
 | 2026-12-07 00:56 | Offline notice, tests for the remaining edge cases (27 cases, 26 automated) |
-
 | 2026-12-07 00:58 | CI workflow (lint, unit tests, build on every push) |
 | 2026-12-07 01:07 | Fix: keyboard drag between board columns (rotated drag overlay skewed measurement); drag e2e tests; motion probe run on a third-party product |
 
