@@ -4,9 +4,11 @@ import {
   DragOverlay,
   KeyboardSensor,
   PointerSensor,
+  rectIntersection,
   useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
   type DragStartEvent,
 } from '@dnd-kit/core';
@@ -18,6 +20,13 @@ import { useStoreApis, useUi, useWorkspace } from '../store/context';
 import { EmptyState } from './EmptyState';
 import { Avatar, LabelDot, PriorityIcon, StatusIcon } from './glyphs';
 import { useActions } from './useActions';
+
+// Overlap first, so a card moved over a column (by pointer or by arrow keys) lands there even when the
+// column is tall or empty; fall back to corner distance when nothing overlaps.
+const collisionDetection: CollisionDetection = (args) => {
+  const hits = rectIntersection(args);
+  return hits.length > 0 ? hits : closestCorners(args);
+};
 
 export function BoardView({ groups, hydrated, filters }: { groups: Group[]; hydrated: boolean; filters: Filters }) {
   const actions = useActions();
@@ -65,7 +74,7 @@ export function BoardView({ groups, hydrated, filters }: { groups: Group[]; hydr
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCorners}
+      collisionDetection={collisionDetection}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       onDragCancel={() => setActiveId(null)}

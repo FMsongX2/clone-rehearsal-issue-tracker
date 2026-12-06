@@ -717,8 +717,9 @@ button {
 }
 
 .card[data-overlay='true'] {
+  /* No rotate or scale: the overlay's box is what keyboard dragging measures, so it must match the card. */
+  border-color: var(--accent);
   box-shadow: var(--shadow-pop);
-  transform: rotate(1.5deg) scale(1.02);
   cursor: grabbing;
 }
 
