@@ -1,0 +1,88 @@
+/*
+ * Design tokens for the rehearsal build. Values are this project's own; in a Finale they are
+ * replaced by numbers measured on the target (see docs/measurement-pipeline.md).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-app: #0f1012;
+  --bg-sidebar: #0c0d0f;
+  --bg-panel: #141517;
+  --bg-raised: #1b1c1f;
+  --bg-hover: #1f2024;
+  --bg-active: #26282d;
+  --bg-overlay: rgb(0 0 0 / 0.55);
+  --border: #24262b;
+  --border-strong: #33363c;
+
+  /* Text */
+  --text-1: #eceef1;
+  --text-2: #a3a7b0;
+  --text-3: #6d717b;
+  --accent: #7c82ff;
+  --accent-strong: #5e64f2;
+  --danger: #f2555a;
+  --success: #4cb782;
+  --warning: #f2c94c;
+
+  /* Status colours */
+  --status-backlog: #6d717b;
+  --status-todo: #a3a7b0;
+  --status-in_progress: #f2c94c;
+  --status-in_review: #4cb782;
+  --status-done: #7c82ff;
+  --status-canceled: #6d717b;
+  --priority-urgent: #f2994a;
+
+  /* Type scale (px): 11 / 12 / 13 / 14 / 15 / 18 / 22 */
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --weight-regular: 450;
+  --weight-medium: 510;
+  --weight-semibold: 590;
+
+  /* Spacing on a 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout */
+  --sidebar-w: 224px;
+  --panel-w: 440px;
+  --toolbar-h: 44px;
+  --row-h: 36px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.45), 0 0 0 1px var(--border-strong);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-panel: 240ms;
+  --focus-ring: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-panel: 0ms;
+  }
+}
