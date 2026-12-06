@@ -1,0 +1,38 @@
+{
+  "measuredAt": "2026-12-06T15:46:38.587Z",
+  "motion": {
+    "expected": {
+      "durPanel": ".24s",
+      "easeOut": "cubic-bezier(.25, 1, .5, 1)"
+    },
+    "runs": [
+      {
+        "run": 1,
+        "frames": 43,
+        "durationMs": 239,
+        "cubicBezier": "cubic-bezier(0.25, 0.95, 0.4, 1)",
+        "rmse": 0.0029
+      },
+      {
+        "run": 2,
+        "frames": 45,
+        "durationMs": 242,
+        "cubicBezier": "cubic-bezier(0.05, 0.95, 0.5, 1)",
+        "rmse": 0.0081
+      },
+      {
+        "run": 3,
+        "frames": 45,
+        "durationMs": 239,
+        "cubicBezier": "cubic-bezier(0.25, 1.05, 0.5, 1)",
+        "rmse": 0.0046
+      }
+    ]
+  },
+  "pixels": {
+    "change": "--row-h 36px -> 38px",
+    "viewport": "1440x900",
+    "mismatchedPixels": 48394,
+    "ratio": 0.0373
+  }
+}
