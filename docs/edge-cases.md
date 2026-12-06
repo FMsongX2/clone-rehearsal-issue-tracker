@@ -19,7 +19,7 @@
 | Same workspace open in two tabs | Each save is broadcast; the other tab applies it and drops its now-invalid undo history | `workspace.test.ts` "multi-tab sync" |
 | Letter shortcut pressed while typing | Ignored; ⌘K and Esc still work | `keymap.test.ts` "ignores letter shortcuts while typing…" |
 | Broken key sequence (`g` then `c`) | The second key still runs its own shortcut | `keymap.test.ts` "lets a single-key shortcut start…" |
-| Esc with a dialog open | The dialog closes; the panel behind stays open | `useShortcuts` capture phase + `close` handler declining |
+| Esc with a dialog open | The dialog closes; the panel behind stays open | `useShortcuts` capture phase + `close` handler declining (no automated test) |
 | Esc in the detail panel | Panel closes and focus returns to the row | e2e "Escape closes the detail panel…" |
 | Issue command with nothing focused | Toast "Focus an issue first (J/K)" | `withTargets` in `App.tsx` (no automated test) |
 | Label toggle on a mixed selection | Adds to all first; removes only when all have it | `workspace.test.ts` "toggles a label on a mixed selection…" |

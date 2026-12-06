@@ -27,7 +27,7 @@
 - **Keyboard:** one shortcut table drives the matcher, the help sheet and the command menu. Two-step sequences (`G B`), no letter shortcuts while typing, focus returns to the row when a panel closes.
 - **Motion:** tokenised durations and easing (`src/styles/tokens.css`), panel slide, dialog and popover entrances, drag overlay, all off under `prefers-reduced-motion`.
 - **Responsive:** sidebar becomes a drawer below 768 px, rows drop secondary columns, board columns snap, dialogs become bottom sheets.
-- **Edge cases:** 26 handled situations mapped to their code and, for 21 of them, an automated test ([docs/edge-cases.md](docs/edge-cases.md)).
+- **Edge cases:** 26 handled situations mapped to their code and, for 20 of them, an automated test ([docs/edge-cases.md](docs/edge-cases.md)).
 
 ## Architecture
 
@@ -89,7 +89,7 @@ Code, tests and documents in this repository were produced with Claude (Anthropi
 | 2026-12-06 23:48 | Data model, command history, persistence, keymap, list, board, panel, palette, dialogs |
 | 2026-12-06 23:50 | 22 unit tests, 8 Playwright flows with 1440/390 visual baselines |
 | 2026-12-06 23:53 | Measurement overlay, pixel-diff script, docs, first production deploy |
-| 2026-12-07 00:4x | Self-hosted font, fix for Esc on a missing issue link (found by a new e2e test), motion probe and easing fit, measurement drill |
+| 2026-12-07 00:45–00:47 | Self-hosted font, fix for Esc on a missing issue link (found by a new e2e test), motion probe and easing fit, measurement drill |
 
 The full history is in the commit log.
 

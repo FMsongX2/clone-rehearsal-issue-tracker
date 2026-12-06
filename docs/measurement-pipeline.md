@@ -38,4 +38,4 @@ The rehearsal uses its own token values; it is not a measured copy of Linear, wh
 | Panel easing | `cubic-bezier(0.25, 1, 0.5, 1)` | `(0.25, 0.95, 0.4, 1)`, `(0.05, 0.95, 0.5, 1)`, `(0.25, 1.05, 0.5, 1)`; RMS error 0.003–0.008 |
 | Pixel diff sensitivity | row height changed by 2 px at 1440×900 | 48,394 px differ, ratio 3.7 % (`docs/drill/row-height-diff.png`) |
 
-So the probe recovers durations within 2 ms and easing within one grid step, and a 2 px spacing error already exceeds the 2 % threshold used per screen. The overlay is in `src/ui/MeasureOverlay.tsx`; Playwright baselines guard three screens (list 1440, board 1440, list 390).
+So the probe recovers durations within 2 ms and the easing curve's shape (RMS error under 0.01), though single control points can be off by up to 0.2; exact easing values come from the frame method. A 2 px spacing error already exceeds the 2 % threshold used per screen. The overlay is in `src/ui/MeasureOverlay.tsx`; Playwright baselines guard three screens (list 1440, board 1440, list 390).
